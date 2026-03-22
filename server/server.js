@@ -2,9 +2,14 @@ import express from "express";
 import cors from "cors";
 import helmet from "helmet";
 import morgan from "morgan";
-import { PORT as port } from "./config/env.js";
+
+import arcjetMiddleware from "./middlewares/arcjet.middleware.js";
+
 import productRouter from "./routes/product.routes.js";
+
 import sql from "./config/db.js";
+import { PORT as port } from "./config/env.js";
+
 
 const App = express()
 
@@ -16,6 +21,8 @@ App.use(cors({
   methods: ['GET', 'POST', 'PUT', 'DELETE'],
 }))
 App.use(morgan("dev"))
+
+App.use(arcjetMiddleware())
 
 
 // Routes

@@ -1,5 +1,6 @@
 import sql from "../config/db.js";
 
+
 export const createProduct = async (req, res) => {
   const { name, price, image } = req.body;
 
