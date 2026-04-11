@@ -11,6 +11,7 @@ export default function AddProductModal () {
 
   const loading = false
 
+  // Todo: Handle hydration error
 
   return (
     <dialog id="add-product-modal" className="modal">
