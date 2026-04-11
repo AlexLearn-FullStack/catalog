@@ -1,9 +1,10 @@
+import { useTheme } from "../hooks/useTheme";
 import { PaletteIcon } from "lucide-react";
 import { THEMES } from "../constants";
 
 
 export default function ThemeSelector () {
-  const theme = 'forest';
+  const { theme, setTheme } = useTheme();
 
   return (
     <section className="dropdown dropdown-end">
@@ -13,7 +14,7 @@ export default function ThemeSelector () {
 
       <div
         tabIndex={0}
-        className="dropdown-content mt-2 p-1 shadow-2xl bg-base-200 backdrop-blur-lg rounded-2xl w-56 border border-base-content/10"
+        className="dropdown-content mt-[.15rem] p-1 shadow-2xl bg-base-200 backdrop-blur-lg rounded-2xl w-56 border border-base-content/10"
       >
         {
           THEMES.map(
@@ -21,13 +22,16 @@ export default function ThemeSelector () {
               <button
                 key={themeOption.name}
                 className={`
-                  w-full px-4 py-3 rounded-xl flex items-center gap-3 transition-colors
+                  w-full px-4 py-2 rounded-xl flex items-center gap-3 transition-colors
                   ${
                     theme === themeOption.name
                       ? 'bg-primary/10 text-primary'
                       : 'hover:bg-base-content/5'
                   }
                 `}
+                onClick={
+                  () => setTheme(themeOption.name)
+                }
               >
                 <PaletteIcon className="size-4" />
                 <span className="text-sm font-medium">

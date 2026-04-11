@@ -1,13 +1,17 @@
 import { Routes, Route } from "react-router-dom"
+import { useTheme } from "./hooks/useTheme";
 import Navbar from "./components/Navbar";
 import Home from "./pages/Home";
 import ProductPage from "./pages/ProductPage";
 
 
 export default function App () {
+  const { theme } = useTheme()
+
   return (
     <section
       className="min-h-screen bg-base-200 transition-colors duration-300"
+      data-theme={theme}
     >
       <Navbar />
 
