@@ -1,5 +1,9 @@
 import { useState } from "react";
-import { DollarSignIcon, ImageIcon, Package2Icon, PlusCircleIcon } from "lucide-react";
+import {
+  DollarSignIcon, ImageIcon, 
+  Package2Icon, PlusCircleIcon
+} from "lucide-react";
+import { close } from "../utils";
 
 
 export default function AddProductModal () {
@@ -9,26 +13,25 @@ export default function AddProductModal () {
     image: ""
   })
 
-  const loading = false
-
-  // Todo: Handle hydration error
+  const loading = false;
 
   return (
     <dialog id="add-product-modal" className="modal">
       <div className="modal-box">
 
-        <form method="dialog">
-          <button
-            className="btn btn-sm btn-circle btn-ghost absolute right-2 top-2"
-          >X</button>
-        </form>
+        <button
+          type="button"
+          className="btn btn-sm btn-circle btn-ghost absolute right-2 top-2"
+          onClick={ close }
+          aria-label="exit dialog"
+        >X</button>
 
         <h3 className="font-bold text-xl mb-8">Add new Product</h3>
 
         <form className="space-y-6">
           <div className="grid gap-6">
             <div className="form-control">
-              <label className="label">
+              <label htmlFor="product-name" className="label">
                 <span className="label-text text-base font-medium">Product Name:</span>
               </label>
               <div className="relative">
@@ -39,6 +42,8 @@ export default function AddProductModal () {
                 </div>
                 <input
                   type="text"
+                  name="product-name"
+                  id="product-name"
                   placeholder="Enter product name"
                   className="input input-bordered w-full pl-10 py-3 focus:input-primary transition-colors duration-200"
                   value={formData.name}
@@ -49,7 +54,7 @@ export default function AddProductModal () {
               </div>
             </div>
             <div className="form-control">
-              <label className="label">
+              <label htmlFor="price" className="label">
                 <span className="label-text text-base font-medium">Price:</span>
               </label>
               <div className="relative">
@@ -60,6 +65,8 @@ export default function AddProductModal () {
                 </div>
                 <input
                   type="number"
+                  name="price"
+                  id="price"
                   min="0"
                   step="0.01"
                   placeholder="0.00"
@@ -72,7 +79,7 @@ export default function AddProductModal () {
               </div>
             </div>
             <div className="form-control">
-              <label className="label">
+              <label htmlFor="product-image" className="label">
                 <span className="label-text text-base font-medium">Image Url:</span>
               </label>
               <div className="relative">
@@ -83,6 +90,8 @@ export default function AddProductModal () {
                 </div>
                 <input
                   type="text"
+                  name="product-image"
+                  id="product-image"
                   placeholder="https://example.com/image.jpg"
                   className="input input-bordered w-full pl-10 py-3 focus:input-primary transition-colors duration-200"
                   value={formData.image}
@@ -95,9 +104,13 @@ export default function AddProductModal () {
           </div>
 
           <div className="modal-action">
-            <form method="dialog">
-              <button className="btn btn-ghost">Close</button>
-            </form>
+            
+            <button
+              className="btn btn-ghost"
+              type="button"
+              onClick={ close }
+              aria-label="close dialog"
+            >Close</button>
 
             <button
               type="submit"
@@ -125,7 +138,7 @@ export default function AddProductModal () {
       </div>
 
       <form method="dialog" className="modal-backdrop">
-        <button></button>
+        <button aria-label="dialog end"></button>
       </form>    
     </dialog>
   );
