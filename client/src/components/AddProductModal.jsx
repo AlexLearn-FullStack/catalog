@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useProduct } from "../hooks/useproduct";
 import {
   DollarSignIcon, ImageIcon, 
   Package2Icon, PlusCircleIcon
@@ -7,13 +7,8 @@ import { close } from "../utils";
 
 
 export default function AddProductModal () {
-  const [ formData, setFormData ] = useState({
-    name: "",
-    price: 0,
-    image: ""
-  })
+  const { addProduct, formData, setFormData, loading } = useProduct();
 
-  const loading = false;
 
   return (
     <dialog id="add-product-modal" className="modal">
@@ -28,7 +23,7 @@ export default function AddProductModal () {
 
         <h3 className="font-bold text-xl mb-8">Add new Product</h3>
 
-        <form className="space-y-6">
+        <form className="space-y-6" onSubmit={ addProduct }>
           <div className="grid gap-6">
             <div className="form-control">
               <label htmlFor="product-name" className="label">

@@ -1,12 +1,18 @@
+import { useEffect } from "react";
+import { useProduct } from "../hooks/useproduct";
 import { PackageIcon, PlusCircleIcon, RefreshCwIcon } from "lucide-react";
 import ProductCard from "../components/ProductCard";
 import AddProductModal from "../components/AddProductModal";
 
 
 export default function Home () {
-  const products = []
-  const error = null
-  const loading = false
+  const { products, fetchProducts, loading, error } = useProduct();
+
+
+  useEffect(() => {
+    fetchProducts()
+  }, [fetchProducts]);
+
 
   return (
     <main className="max-w-6xl mx-auto px-4 py-8">
@@ -20,7 +26,10 @@ export default function Home () {
           <PlusCircleIcon className="size-5 mr-2" />
           Add Product
         </button>
-        <button className="btn btn-ghost btn-circle" >
+        <button
+          className="btn btn-ghost btn-circle"
+          onClick={ fetchProducts }
+        >
           <RefreshCwIcon className="size-5" />
         </button>
       </section>

@@ -1,9 +1,11 @@
 import { Link } from "react-router-dom";
+import { useProduct } from "../hooks/useproduct";
 import { EditIcon, Trash2Icon } from "lucide-react";
 
 
 export default function ProductCard ({ product }) {
-
+  const { deleteProduct } = useProduct()
+  
 
   return (
     <section
@@ -29,7 +31,10 @@ export default function ProductCard ({ product }) {
             <EditIcon className="size-4" />
           </Link>
 
-          <button className="btn btn-sm btn-error btn-outline">
+          <button
+            className="btn btn-sm btn-error btn-outline" 
+            onClick={ deleteProduct }
+          >
             <Trash2Icon className="size-4" />
           </button>
         </div>

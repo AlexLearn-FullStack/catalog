@@ -1,42 +1,23 @@
-/* eslint-disable no-unused-vars */
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { useNavigate, useParams } from "react-router-dom";
+import { useProduct } from "../hooks/useproduct";
 import { ArrowLeftIcon, SaveIcon, Trash2Icon } from "lucide-react";
 
 
 export default function ProductPage () {
-  const [ formData, setFormData ] = useState({
-    name: "Keyboard",
-    price: 0,
-    image: "https:placeholder.com/image.jpg"
-  })
-
-  const loading = false
-  const error = null
-  const currentProduct = {
-    name: "Keyboard",
-    image: "https:placeholder.com/image.jpg"
-  }
-  
-
-  const deleteProduct = async (id) => {
-    // placeholder
-  }
-
-  const updateProduct = async (id) => {
-    // placeholder
-  }
-
+  const {
+    currentProduct, loading, error,
+    formData, setFormData,
+    fetchProduct, updateProduct, deleteProduct
+  } = useProduct();
 
   const navigate = useNavigate();
   const { id } = useParams();
 
 
   useEffect(() => {
-    const fetchProduct = async (id) => {
-    // placeholder
-  }
-  }, [])
+    fetchProduct(id)
+  }, [fetchProduct, id])
 
   const handleDelete = async () => {
     await deleteProduct(id)
