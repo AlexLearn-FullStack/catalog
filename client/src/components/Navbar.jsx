@@ -1,12 +1,15 @@
 import { Link, useResolvedPath } from "react-router-dom";
 import { ShoppingBagIcon, ShoppingCartIcon } from "lucide-react"
 import ThemeSelector from "./ThemeSelector";
+import { useProduct } from "../hooks/useproduct";
 
 
 export default function Navbar () {
   const { pathname } = useResolvedPath()
 
   const isHomePage = pathname === '/'
+
+  const { products } = useProduct()
 
   return (
     <nav
@@ -39,8 +42,8 @@ export default function Navbar () {
                       className="p-2 rounded-full hover:bg-base-200 transition-colors"
                     >
                       <ShoppingBagIcon className="size-5" />
-                      <span className="badge badge-sm badge-primary indicator-item">
-                        8
+                      <span className="badge badge-sm badge-primary indicator-item mt-1">
+                        { products.length || 0 }
                       </span>
                     </div>
                   </div>
