@@ -18,7 +18,7 @@ App.use(express.json())
 App.use(helmet())
 App.use(cors({
   origin: '*',
-  methods: ['GET', 'POST', 'PUT', 'DELETE'],
+  methods: ['GET', 'POST', 'PATCH', 'DELETE'],
 }))
 App.use(morgan("dev"))
 

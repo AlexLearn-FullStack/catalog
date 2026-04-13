@@ -5,9 +5,9 @@ export const createProduct = async (req, res) => {
   const { name, price, image } = req.body;
 
   try {
-    if (!name || !price || !image) (
-      res.status(400).json({ message: "All fields are required!" })
-    )
+    if (!name || !price || !image) {
+      return res.status(400).json({ message: "All fields are required!" })
+    }
 
     const product = await sql`
       INSERT INTO products (name, price, image)
@@ -42,7 +42,7 @@ export const getProducts = async (req, res) => {
 
 
 export const getProduct = async (req, res) => {
-  const { id } = req.params.id;
+  const { id } = req.params;
   try {
     const product = await sql`
       SELECT *
@@ -60,12 +60,12 @@ export const getProduct = async (req, res) => {
 
 
 export const updateProduct = async (req, res) => {
-  const { id } = req.params.id;
+  const { id } = req.params;
   const { name, price, image } = req.body;
 
-  if (!name && !price && !image) (
-    res.status(400).json({ message: "At least one field to be updated must be provided!" })
-  )
+  if (!name && !price && !image) {
+    return res.status(400).json({ message: "At least one field to be updated must be provided!" })
+  }
 
   try {
     const updatedProduct = await sql`
@@ -75,9 +75,9 @@ export const updateProduct = async (req, res) => {
       RETURNING *;
     `
     
-    if (updatedProduct.length === 0) (
-      res.status(404).json({ message: "Product not found!" })
-    )
+    if (updatedProduct.length === 0) {
+      return res.status(404).json({ message: "Product not found!" })
+    }
 
     res.status(200).json(updatedProduct[0])
   }
@@ -89,15 +89,15 @@ export const updateProduct = async (req, res) => {
 
 
 export const deleteProduct = async (req, res) => {
-  const { id } = req.params.id;
+  const { id } = req.params;
   try {
     const deletedProduct = await sql`
       DELETE FROM products WHERE id=${id} RETURNING *;
     `
     
-    if (deletedProduct.length === 0) (
-      res.status(404).json({ message: "Product not found!" })
-    )
+    if (deletedProduct.length === 0) {
+      return res.status(404).json({ message: "Product not found!" })
+    }
 
     res.status(200).json(deletedProduct[0])
   }
