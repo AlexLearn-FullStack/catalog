@@ -1,5 +1,5 @@
 import { neon } from '@neondatabase/serverless';
-import { PGUSER, PGPASSWORD, PGHOST, PGDATABASE } from './env.js';
+import { PGUSER, PGPASSWORD, PGHOST, PGDATABASE, NODE_ENV } from './env.js';
 
 
 const sql = neon(
