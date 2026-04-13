@@ -33,7 +33,7 @@ export default function ProductCard ({ product }) {
 
           <button
             className="btn btn-sm btn-error btn-outline" 
-            onClick={ deleteProduct }
+            onClick={ () => deleteProduct(product.id) }
           >
             <Trash2Icon className="size-4" />
           </button>

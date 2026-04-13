@@ -55,8 +55,11 @@ export const useProduct = create((set, get) => (
         set({ products: res.data, error: null })
       }
       catch (e) {
-        if (e.status === 429) set({ error: "Rate limit exceeded", products: [] })
-        else set({ error: "Something went wrong while fetching products" })
+        if (e.response?.status === 429) {
+          set({ error: "Rate limit exceeded", products: [] })
+        } else {
+          set({ error: "Something went wrong while fetching products" })
+        }
       }
       finally {
         set({ loading: false })
@@ -111,13 +114,12 @@ export const useProduct = create((set, get) => (
       set({ loading: true })
       try {
         await axios.delete(`${BASE_URL}/api/products/${id}`)
-        set(
-          prev => ({
-            products: prev.products.filter(
-              product => product.id !== id
-            )
-          })
-        )
+
+        const { products } = get();
+        set({
+          products: products.filter(product => product.id !== id)
+        });
+
         toast.success("Product deleted successfully")
       }
       catch (e) {

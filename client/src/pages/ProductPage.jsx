@@ -19,7 +19,7 @@ export default function ProductPage () {
     fetchProduct(id)
   }, [fetchProduct, id])
 
-  const handleDelete = async () => {
+  const handleDelete = async (id) => {
     await deleteProduct(id)
     navigate("/")
   }
@@ -140,7 +140,7 @@ export default function ProductPage () {
                 <button
                   type="button"
                   className="btn btn-error"
-                  onClick={ handleDelete }
+                  onClick={ () => handleDelete(id) }
                 >
                   <Trash2Icon className="size-4 mr-2" />
                   Delete Product
