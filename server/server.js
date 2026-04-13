@@ -22,7 +22,7 @@ App.use(cors({
 }))
 App.use(morgan("dev"))
 
-App.use(arcjetMiddleware())
+App.use(arcjetMiddleware)
 
 
 // Routes
