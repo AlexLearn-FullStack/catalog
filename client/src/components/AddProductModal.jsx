@@ -31,7 +31,7 @@ export default function AddProductModal () {
               </label>
               <div className="relative">
                 <div
-                  className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-base-content/50"
+                  className="absolute z-1 inset-y-0 left-0 pl-3 flex items-center pointer-events-none opacity-75 text-base-content/50"
                 >
                   <Package2Icon className="size-5" />
                 </div>
@@ -54,7 +54,7 @@ export default function AddProductModal () {
               </label>
               <div className="relative">
                 <div
-                  className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-base-content/50"
+                  className="absolute z-1 inset-y-0 left-0 pl-3 flex items-center pointer-events-none opacity-75 text-base-content/50"
                 >
                   <DollarSignIcon className="size-5" />
                 </div>
@@ -79,7 +79,7 @@ export default function AddProductModal () {
               </label>
               <div className="relative">
                 <div
-                  className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-base-content/50"
+                  className="absolute z-1 inset-y-0 left-0 pl-3 flex items-center pointer-events-none opacity-75 text-base-content/50"
                 >
                   <ImageIcon className="size-5" />
                 </div>
